@@ -3821,3 +3821,9 @@ The user asked for the open checks to be done on their behalf ("please do the ch
   because the default start shape needs the fallback. The smoke test (marked slow) is accepted as it is.
   `maximize_ld` does not keep PARSEC closed edges sharp: the sharp viscous path can give converged
   but wrong results.
+- Full-suite run 2026-11-29: 735 passed, 1 failed, 52 min. The failure was
+  `test_notebook.py::test_example_notebook_runs_in_under_a_minute` hitting its 60 s limit while the
+  full suite kept all 12 threads busy. Run alone, it passes in 24 s. The limit is unchanged and still
+  needs a decision: accept the occasional failure in the full run, or run this test separately.
+  Open question: the repo is public and v2.2.0 is published, but the brief says the repo stays private.
+  Confirm this was deliberate.
