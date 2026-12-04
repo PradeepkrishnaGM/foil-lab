@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.2.1 (unreleased)
+
+Packaging and project setup only; results are identical to v2.2.0.
+
+* Published on PyPI (`pip install foil-lab`) through trusted publishing from the version tag.
+* `CONTRIBUTING.md`, issue templates and a pull request template.
+* CI runs the fast test suite on every push to `main` and on pull requests.
+* Package metadata: project links; Python 3.11 and 3.13 classifiers (CI tests 3.10 to 3.14).
+* The example notebook's time-limit test runs only on its own (`pytest tests/test_notebook.py`).
+
 ## v2.2.0 (2026-11-19)
 
 First published release; includes v2.0.0 below and the work on its "Later" list (DECISIONS.md v2.1,

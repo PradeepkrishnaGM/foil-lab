@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foil-lab"
-version = "2.2.0"
+version = "2.2.1"
 description = "2D panel-method solver for single, flapped and multi-element airfoil sections, with a coupled viscous-inviscid solver and its accuracy against XFOIL published."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -17,7 +17,9 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Physics",
 ]
@@ -26,6 +28,12 @@ dependencies = [
     "scipy>=1.10",
     "matplotlib>=3.7",
 ]
+
+[project.urls]
+Homepage = "https://github.com/PradeepkrishnaGM/foil-lab"
+Issues = "https://github.com/PradeepkrishnaGM/foil-lab/issues"
+Changelog = "https://github.com/PradeepkrishnaGM/foil-lab/blob/main/CHANGELOG.md"
+Validation = "https://github.com/PradeepkrishnaGM/foil-lab/blob/main/VALIDATION.md"
 
 [project.optional-dependencies]
 gui = ["PySide6>=6.5"]

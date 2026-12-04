@@ -1,0 +1,16 @@
+name: Feature request
+description: A new capability or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The analysis or workflow you need, and why the current interface does not cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method or reference
+      description: A published paper or textbook for the method, if there is one.

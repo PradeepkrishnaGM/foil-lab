@@ -3646,6 +3646,14 @@ The user asked for the open checks to be done on their behalf ("please do the ch
 - **The repository is public, by the user's choice.** Foil-Lab is an open-source project; the
   earlier "private" rule in the local brief is withdrawn.
 
+- **Open-source setup, v2.2.1** (user, 2026-12-04): `CONTRIBUTING.md`, issue and pull request
+  templates; no code of conduct (user: skip). CI runs the fast suite on every push to `main` and
+  on pull requests (user's approval; an exception to the tags-and-manual-only default). The
+  build job runs on tags and manual starts; a publish job uploads to PyPI on `v*` tags through
+  trusted publishing. The user sets up the PyPI pending publisher and pushes the tag. The workflow
+  fails if the tag does not match the version in `pyproject.toml`. Checked locally: sdist and
+  wheel build, `twine check` passes, no local-only files in the sdist; fast suite 606 passed.
+
 ## Later
 
 - v2.2 (2026-11-19): `fl.analyze` on hard flap points is slow (NACA 2412 F20 Re 3e6 4 deg: 237 s,

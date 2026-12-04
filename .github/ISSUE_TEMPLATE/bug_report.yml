@@ -1,0 +1,38 @@
+name: Bug report
+description: A wrong result, a crash or an error message
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Foil-Lab version
+      description: Output of `python -c "import foil_lab; print(foil_lab.__version__)"`
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Case
+      description: Airfoil (name or coordinates), Reynolds number, Mach, angles, flap or elements.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code to reproduce
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what you expected
+      description: Include the full error message, or the numbers and a reference (XFOIL, experiment).
+    validations:
+      required: true

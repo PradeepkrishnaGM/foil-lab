@@ -8,12 +8,14 @@ with a coupled viscous-inviscid solver, and its accuracy against XFOIL published
 ## Install
 
 ```bash
+pip install "foil-lab[pandas]"      # from PyPI, from v2.2.1 on
+# the development version:
 pip install "foil-lab[pandas] @ git+https://github.com/PradeepkrishnaGM/foil-lab"
 # or, in a clone:
 pip install -e ".[all]"
 ```
 
-Python 3.10 or newer (tested on 3.10, 3.12 and 3.14). Extras: `gui` (PySide6), `pandas`, `batch`
+Python 3.10 or newer (tested in CI on 3.10 to 3.14). Extras: `gui` (PySide6), `pandas`, `batch`
 (Parquet and HDF5 output), `jax` (differentiable inviscid core), `notebook`.
 
 ## 30-second example
@@ -120,4 +122,4 @@ python -m pytest tests/test_notebook.py -q   # notebook time limit, run on its o
 python -m foil_lab.benchmark --help          # the XFOIL benchmark (needs xfoil and xvfb-run)
 ```
 
-Version history: [CHANGELOG.md](CHANGELOG.md). Licence: MIT ([LICENSE](LICENSE)).
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Version history: [CHANGELOG.md](CHANGELOG.md). Licence: MIT ([LICENSE](LICENSE)).
