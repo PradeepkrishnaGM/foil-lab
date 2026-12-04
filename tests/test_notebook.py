@@ -1,4 +1,7 @@
-"""M7: the example notebook runs on a CPU in under a minute (SPEC.md 4.8)."""
+"""M7: the example notebook runs on a CPU in under a minute (SPEC.md 4.8).
+
+Marked ``timing``: run on its own (``pytest tests/test_notebook.py``); skipped in larger runs.
+"""
 
 import time
 from pathlib import Path
@@ -9,6 +12,7 @@ NOTEBOOK = Path(__file__).resolve().parents[1] / "examples" / "tour.ipynb"
 
 
 @pytest.mark.slow
+@pytest.mark.timing
 def test_example_notebook_runs_in_under_a_minute(tmp_path):
     nbformat = pytest.importorskip("nbformat")
     nbclient = pytest.importorskip("nbclient")

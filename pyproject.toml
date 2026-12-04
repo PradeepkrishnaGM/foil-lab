@@ -56,4 +56,5 @@ addopts = "--strict-markers"
 markers = [
     "slow: takes more than about 2 seconds; deselect with -m 'not slow'",
     "xfoil: needs /usr/bin/xfoil and xvfb-run; skipped automatically when either is missing",
+    "timing: wall-clock limit; runs only when it is the only test collected, skipped in larger runs",
 ]

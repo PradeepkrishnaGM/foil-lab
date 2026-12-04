@@ -3638,6 +3638,14 @@ The user asked for the open checks to be done on their behalf ("please do the ch
   title gives the geometric 4 deg; the status says so, so it is left as is. `tests/test_gui.py`: 7
   passed.
 
+## After v2.2 (user, 2026-12-04)
+
+- **Notebook timing test runs on its own.** The 60 s limit is unchanged. The test is marked
+  `timing`. It runs when it is the only test collected (`pytest tests/test_notebook.py`) and is
+  skipped, with that command as the reason, in any larger run. Measured: alone 24.8 s, passed.
+- **The repository is public, by the user's choice.** Foil-Lab is an open-source project; the
+  earlier "private" rule in the local brief is withdrawn.
+
 ## Later
 
 - v2.2 (2026-11-19): `fl.analyze` on hard flap points is slow (NACA 2412 F20 Re 3e6 4 deg: 237 s,
@@ -3825,5 +3833,5 @@ The user asked for the open checks to be done on their behalf ("please do the ch
   `test_notebook.py::test_example_notebook_runs_in_under_a_minute` hitting its 60 s limit while the
   full suite kept all 12 threads busy. Run alone, it passes in 24 s. The limit is unchanged and still
   needs a decision: accept the occasional failure in the full run, or run this test separately.
-  Open question: the repo is public and v2.2.0 is published, but the brief says the repo stays private.
+  Answered (2026-12-04): the repo is public by the user's choice; see "After v2.2".
   Confirm this was deliberate.

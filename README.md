@@ -116,6 +116,7 @@ for the benchmark; no XFOIL code is part of Foil-Lab ([THIRD_PARTY.md](THIRD_PAR
 pip install -e ".[all]"
 python -m pytest tests/ -q -m "not slow"     # fast suite, under a minute
 python -m pytest tests/ -q                   # everything (about 30 minutes)
+python -m pytest tests/test_notebook.py -q   # notebook time limit, run on its own
 python -m foil_lab.benchmark --help          # the XFOIL benchmark (needs xfoil and xvfb-run)
 ```
 
