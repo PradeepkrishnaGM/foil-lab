@@ -3654,7 +3654,53 @@ The user asked for the open checks to be done on their behalf ("please do the ch
   fails if the tag does not match the version in `pyproject.toml`. Checked locally: sdist and
   wheel build, `twine check` passes, no local-only files in the sdist; fast suite 606 passed.
 
+## v2.3 flap study (user, 2026-12-04: "validate 10 deg, diagnose 15-20 deg"; "complete it all at once")
+
+Scope agreed: validate 10 deg flap if the measurements allow; diagnose 15-20 deg without a promise.
+Golden values could change if both benchmarks did not get worse (user). Outcome: **no solver change;
+the validated flap range stays 5 deg.** Golden values and benchmark rows unchanged; `VALIDATION.md`
+regenerated from the v2.2 rows with two more limit lines.
+
+**What 10 deg misses** (v2.2 rows, attached-flow filter): Re 6e6 converged 87.9 % (4 failing points:
+NACA 0012 F10 -1 and 0 deg, NACA 2412 F10 2 and 4 deg; 95 % needs at most one); Re 2e5 max dCl
+0.1017 (NACA 0012 F10 -3 deg; also -4 deg +0.093, NACA 2412 F10 -4 deg +0.088).
+
+**B1a. Re 2e5, negative angles: model difference in laminar separated flow.** Station by station
+(`tests/diagnostics/flap_bl_compare.py NACA0012_F10 2e5 -3`): XFOIL separates laminar on the flap's
+upper surface near the hinge (H 3.43 at x/c 0.74, 10.3 at 0.80) and stays laminar to the trailing
+edge (xtr 1.000, H 41 at 0.99). Foil-Lab separates slightly later (H 2.83 at 0.74, 7.5 at 0.80),
+transitions at 0.94 (FID eqs. 69-76 give fast amplification at large H_k) and reattaches (H 9.3 at
+0.99), so its Cl is 0.10 higher (0.0948 against -0.0069). XFOIL's 160- and 240-node results agree,
+so the reference point counts. Not changed: matching XFOIL would calibrate the published closures.
+
+**B1b. Transcription audit.** FID eqs. (45)-(79) and Table 2 re-read on the page images
+(`review-gui/fidkowski-mfoil.pdf`, pp. 17-19) against `foil_lab/bl/fidkowski2022.py`: every
+laminar, turbulent, dissipation, amplification, equilibrium and lag formula and constant matches.
+
+**B1c. Closure set "drela1987" (comparison only, benchmark sweep):** NACA 0012 F10 Re 2e5 converged
+at 7 of 25 angles (none of -4, -3, -2 deg; 2001 s); NACA 2412 F20 Re 3e6 at 11 of 25 (none of 0, 2,
+4, 6 deg; 1567 s). Not a candidate.
+
+**B1d. Re 6e6 failures.** The candidate under Later, the stagnation-point extrapolation of FID p. 7,
+is already implemented (`viscous.residual`, since M3). Traces of the four points (benchmark sweep):
+the direct attempts stall at a largest scaled residual of 1e0.5 to 1e2 (tolerance 1e-8) for
+50 iterations, with repeated H_k clips (28-108 station clips) and C_tau clips; nearly every step is
+scaled (C_tau down, delta*, theta, ue limits). Far from a solution, not a slow final approach.
+
+**B2. Residual line search (experiment, not adopted).** After `step_scale`, halve the step up to
+four times until the largest residual falls (`tests/diagnostics/flap_line_search.py`). NACA 0012
+F10 and NACA 2412 F10 at Re 6e6: 0 of the 4 failing points recovered, and NACA 2412 F10 -4 deg,
+converged before, failed; every point converged in both runs agreed in Cl to 1e-10. Stopped by the
+agreed criterion (at least 3 of 4 recovered); no benchmark rerun needed.
+
+**15-20 deg.** Unchanged from v2.2 E2 (separated flap boundary layer: delta* 7-16 % above XFOIL's
+with theta within 2 %); B1b shows it is not a transcription error, B1c that the other published set
+does not converge there.
+
 ## Later
+
+- CI (2026-12-04): `actions/checkout@v4` and `actions/setup-python@v5` run on the deprecated
+  Node.js 20 (GitHub warning); move to versions on Node.js 24.
 
 - v2.2 (2026-11-19): `fl.analyze` on hard flap points is slow (NACA 2412 F20 Re 3e6 4 deg: 237 s,
   of which 179 s are 9 failed cold starts). Candidate: first probe the cold starts without repair
@@ -3669,7 +3715,8 @@ The user asked for the open checks to be done on their behalf ("please do the ch
   clip (1.02) while every Newton step asks for a delta* change there 100-300 times its value, so the
   global delta* limit scales the whole step to 0.1-1 % for 20+ iterations and the residual never
   falls. Candidates: the stagnation-point extrapolation (FID p. 7) when the first station's ue is
-  small (0.095 here), or a local limit at the stagnation node. Either changes converged results, so
+  small (0.095 here), or a local limit at the stagnation node. (v2.3: the extrapolation is already
+  implemented; a residual line search recovered none of the 10 deg Re 6e6 points; see v2.3.) Either changes converged results, so
   it needs a study with the golden values and the benchmark, not a quick fix. Tried (2026-11-19,
   scratch only): damping the update locally at the two stagnation nodes instead of scaling the whole
   step; NACA 2412 F20 0 deg, NACA 0012 F15 0 deg and F10 -1 deg still fail (max_iter): the delta*

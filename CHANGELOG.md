@@ -9,6 +9,9 @@ Packaging and project setup only; results are identical to v2.2.0.
 * CI runs the fast test suite on every push to `main` and on pull requests.
 * Package metadata: project links; Python 3.11 and 3.13 classifiers (CI tests 3.10 to 3.14).
 * The example notebook's time-limit test runs only on its own (`pytest tests/test_notebook.py`).
+* Flap study (DECISIONS.md v2.3): no solver change; the validated flap range stays 5 deg.
+  `VALIDATION.md` states why 10 deg misses (a laminar-separation model difference from XFOIL at
+  Re 2e5, four non-converging points at Re 6e6).
 
 ## v2.2.0 (2026-11-19)
 

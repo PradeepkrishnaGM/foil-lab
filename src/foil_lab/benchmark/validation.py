@@ -217,6 +217,8 @@ def build(output_root: Path, flap_root: Path, bench: BenchmarkParams = BENCHMARK
         ("- Plain flaps are not validated; all deflections are reported without a claim." if flap_ok is None else
          f"- Plain flaps are validated up to {flap_ok:g} deg; larger deflections are reported without a claim."),
         "- At 20 deg flap the boundary layer on the flap's upper surface separates (H up to 13 at the trailing edge in both codes, also inside the attached-flow filter). There Foil-Lab's displacement thickness grows 7-15 % faster than XFOIL's while theta agrees, which gives Cl about 0.04 and Cd about 10 % below XFOIL (NACA 2412 F20, Re 3e6, 4 deg; `tests/diagnostics/flap_bl_compare.py`). Upstream of the separation the states agree within a few per cent.",
+        "- At 10 deg flap and Re 2e5, negative angles: XFOIL keeps the flap's upper-surface flow laminar and separated to the trailing edge (H about 41 there), while the published amplification closure used here (Fidkowski, eqs. 69-76, checked against the paper) gives transition at x/c 0.94 and reattachment, so Foil-Lab's Cl is 0.09-0.10 above XFOIL (NACA 0012 F10, -3 deg: max dCl 0.1017 against the 0.10 target). This is a model difference in laminar separated flow, not a transcription error; the closures are not calibrated to XFOIL.",
+        "- At 10 deg flap and Re 6e6, four points (NACA 0012 F10 -1 and 0 deg, NACA 2412 F10 2 and 4 deg) do not converge: the residual stalls at 1e0.5-1e2 with repeated H_k and C_tau clips. A residual line search did not recover any of them (DECISIONS.md v2.3).",
         "- Multi-element results exclude wake merging and slot separation and have no maximum-lift prediction.",
         "",
         "## Reproducing",
