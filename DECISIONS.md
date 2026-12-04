@@ -3832,6 +3832,5 @@ The user asked for the open checks to be done on their behalf ("please do the ch
 - Full-suite run 2026-11-29: 735 passed, 1 failed, 52 min. The failure was
   `test_notebook.py::test_example_notebook_runs_in_under_a_minute` hitting its 60 s limit while the
   full suite kept all 12 threads busy. Run alone, it passes in 24 s. The limit is unchanged and still
-  needs a decision: accept the occasional failure in the full run, or run this test separately.
+  needs a decision: accept the occasional failure in the full run, or run this test separately. Answered (2026-12-04): run separately; see "After v2.2".
   Answered (2026-12-04): the repo is public by the user's choice; see "After v2.2".
-  Confirm this was deliberate.
